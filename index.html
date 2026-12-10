@@ -35,6 +35,14 @@ fbq('init','29547932978201908');fbq('track','PageView');fbq('track','ViewContent
 <body>
 
 <style>
+.cdbar{background:linear-gradient(90deg,#6f5bc4,#b4476b);color:#fff;font:500 14px Inter;text-align:center;padding:9px 12px}
+.cdbar b{font-family:Poppins}.cdbar .t{font:700 15px Poppins;letter-spacing:.5px;margin-left:6px;white-space:nowrap}
+.cd{display:flex;justify-content:center;gap:10px;margin:14px 0 4px}.cd div{background:var(--lavbg);border-radius:12px;min-width:64px;padding:8px 6px}
+.cd b{display:block;font:700 26px Poppins;color:var(--lavdk);line-height:1.1}.cd span{font-size:12px;color:var(--muted)}
+.cdnote{font-size:14px;color:var(--rosedk);font-weight:600;margin:6px 0 0}
+</style>
+<div class="cdbar" id="cdbar" hidden>🚀 <b>Batch 1 starts 5 January</b> · launch price ₹299 ends in <span class="t" id="cdbar-t"></span></div>
+<style>
 .nav{position:sticky;top:0;z-index:20;background:rgba(251,250,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .nav .w{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font:600 16px Poppins}.logo img{height:34px}
@@ -228,8 +236,9 @@ fbq('init','29547932978201908');fbq('track','PageView');fbq('track','ViewContent
 .pc .btn{width:100%;justify-content:center;font-size:19px}.pc .fine{color:var(--muted);font-size:14px;margin-top:12px}
 </style>
 <section class="band pricing" id="pricing"><div class="w">
- <div class="pc"><span class="tag">Launch price</span>
+ <div class="pc"><span class="tag">Batch 1 · launch price</span>
   <div class="amt">₹299 <small>one-time</small></div>
+  <div id="cdbox" hidden><p class="cdnote">Launch price ends in</p><div class="cd"><div><b id="cd-d">0</b><span>days</span></div><div><b id="cd-h">0</b><span>hours</span></div><div><b id="cd-m">0</b><span>mins</span></div><div><b id="cd-s">0</b><span>secs</span></div></div><p class="fine" style="margin-top:6px">Batch 1 starts 5 January 2027. The price goes up to ₹499 for Batch 2.</p></div>
   <ul><li>110-page 21-Day Data Analyst Challenge workbook (PDF)</li><li>QuickMart practice datasets (4 CSV files)</li><li>31 real job scenarios + a job-simulation week</li><li>78 exercises, 25 SQL drills, 40 interview Q&amp;As, all with answers</li><li>2 portfolio projects with resume bullets</li><li>Interview cheat sheet + job-hunt toolkit</li><li>Verified certificate on completion</li></ul>
   <a class="btn buy" id="buybtn" href="#pricing">Get instant access for ₹299</a>
   <p class="fine">Secure checkout via SuperProfile (UPI, cards, net banking). The download link arrives by email right after payment.</p></div>
@@ -259,6 +268,18 @@ footer{background:#24223a;color:#a9a5c0;font-size:14px}footer .w{display:flex;ju
 <script>
 {
 const CHECKOUT_URL = ""; // paste the SuperProfile checkout link for the 21-Day Data Analyst Challenge here
+const DEADLINE = new Date("2027-01-04T23:59:59+05:30"); // real, fixed deadline (IST). Change it if Batch 1's date changes; never set it to reset.
+const pad = n => String(n).padStart(2, "0");
+function tick() {
+  const ms = DEADLINE - new Date();
+  if (ms <= 0) { document.getElementById("cdbar").hidden = true; document.getElementById("cdbox").hidden = true; clearInterval(timer); return; }
+  const d = Math.floor(ms / 864e5), h = Math.floor(ms / 36e5) % 24, m = Math.floor(ms / 6e4) % 60, sec = Math.floor(ms / 1e3) % 60;
+  document.getElementById("cd-d").textContent = d; document.getElementById("cd-h").textContent = pad(h);
+  document.getElementById("cd-m").textContent = pad(m); document.getElementById("cd-s").textContent = pad(sec);
+  document.getElementById("cdbar-t").textContent = `${d}d ${pad(h)}h ${pad(m)}m ${pad(sec)}s`;
+  document.getElementById("cdbar").hidden = false; document.getElementById("cdbox").hidden = false;
+}
+const timer = setInterval(tick, 1000); tick();
 const g = document.getElementById("gal");
 const step = () => (g.querySelector("figure")?.offsetWidth || 260) + 16;
 document.getElementById("gn").addEventListener("click", () => g.scrollBy({left: step(), behavior: "smooth"}));
