@@ -269,8 +269,8 @@ fbq('init','29547932978201908');fbq('track','PageView');fbq('track','ViewContent
      <div class="qrwrap"><div id="qr" aria-label="UPI QR code"></div><div class="qrside"><p>Scan with GPay, PhonePe, Paytm or any UPI app</p>
      <a class="btn upibtn" id="upibtn" href="#">Pay with UPI app</a>
      <p class="upiid">UPI ID: <b id="upiid"></b> <button id="cpyupi" type="button">Copy</button></p><p class="small" id="upimsg"></p></div></div></div></div>
-   <div class="pstep"><span class="n">2</span><div><b>Send payment proof on WhatsApp</b><p>Send your name, email and a payment screenshot (or UPI transaction ID). You'll get your <b>lifetime-access Google Drive link</b> (workbook + datasets) <b id="dlv"></b>.</p>
-     <a class="btn wa" id="wabtn" href="#" target="_blank" rel="noopener">I've paid: send proof on WhatsApp</a></div></div>
+   <div class="pstep"><span class="n">2</span><div><b>Send the payment screenshot on WhatsApp</b><p>That's it. You'll get <b>all the materials on WhatsApp</b>: the workbook, 4 practice datasets and your lifetime-access link with free updates.</p>
+     <a class="btn wa" id="wabtn" href="#" target="_blank" rel="noopener">📲 Send screenshot on WhatsApp</a></div></div>
   </div>
  </div>
 </div></section>
@@ -285,7 +285,7 @@ fbq('init','29547932978201908');fbq('track','PageView');fbq('track','ViewContent
  <details><summary>What software do I need? Is it free?</summary><p>Everything is free: Excel or Google Sheets, DB Browser for SQLite, and Power BI Desktop. Power BI Desktop runs on Windows. Mac users can follow the same steps with a free Windows cloud PC or Google Looker Studio (explained in the book).</p></details>
  <details><summary>How much time does it take each day?</summary><p>About 60 minutes: around 40 to learn and do the task, then 15–20 for exercises and the job scenario. It's self-paced, so you can also go slower or faster. The workbook is yours forever, with free updates.</p></details>
  <details><summary>Do you guarantee a job or placement?</summary><p>No. Nobody honestly can. What you will have is real skills, two portfolio projects, an ATS-friendly resume, interview practice and a daily job-hunt system, which is more than most applicants bring.</p></details>
- <details><summary>How do I pay and receive it?</summary><p>Pay by UPI (scan the QR or tap “Pay with UPI app”), then send your payment screenshot on WhatsApp with your name and email. I check every payment personally and send you a Google Drive link with the PDF workbook and dataset files.</p></details>
+ <details><summary>How do I pay and receive it?</summary><p>Pay by UPI (scan the QR or tap “Pay with UPI app”), then send the payment screenshot on WhatsApp. I check every payment personally and send you all the materials on WhatsApp: the PDF workbook, the dataset files and your lifetime-access link.</p></details>
  <details><summary>Is this a live class or a batch?</summary><p>No. It's a self-paced PDF workbook with practice datasets. You can start the same day you buy and go at your own speed. The 21-day plan is there to guide you.</p></details>
  <details><summary>Do I get future updates?</summary><p>Yes, free for life. Your Google Drive link always has the latest version. Whenever I improve the workbook or add material, it appears in the same folder automatically.</p></details>
  <details><summary>Is paying by UPI safe?</summary><p>Yes. You pay directly to my UPI ID (shown on the page) through your own UPI app, so your bank details are never shared with this website. Always check that the name shown in your UPI app is <b>Sukanya Saha</b> before paying.</p></details>
@@ -298,7 +298,7 @@ footer{background:#24223a;color:#a9a5c0;font-size:14px}footer .w{display:flex;ju
 </style>
 <section class="band final"><div class="w"><h2>Three weeks from now, you could have a portfolio</h2><p>Or you could still be watching tutorials. One task a day is all it takes.</p><a class="btn buy" href="#pricing" style="background:#fff;color:var(--lavdk)">Start the challenge for ₹399 →</a></div></section>
 <div class="mbar" id="mbar"><div><b id="mprice">₹399</b><s>₹999</s></div><a class="btn buy" href="#pricing">Buy now</a></div>
-<footer><div class="w"><span>© 2026 Sukanya Saha · sukanyasaha.com</span><span><a href="certificate/">Claim / verify certificate</a> · <a href="mailto:sukanyasaha.official@gmail.com">sukanyasaha.official@gmail.com</a></span></div></footer>
+<footer><div class="w"><span>© 2026 Sukanya Saha · sukanyasaha.com</span><span><a href="certificate/">Claim / verify certificate</a> · <a href="https://wa.me/918597250416" target="_blank" rel="noopener">WhatsApp +91 85972 50416</a></span></div></footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
@@ -306,7 +306,6 @@ footer{background:#24223a;color:#a9a5c0;font-size:14px}footer .w{display:flex;ju
 const UPI_ID = "sukanyasaha6406-1@okicici";
 const PAYEE_NAME = "Sukanya Saha";
 const WHATSAPP = "918597250416";
-const DELIVERY = "within a few hours"; // ← your honest delivery promise
 const OFFER_PRICE = 399, REGULAR_PRICE = 999;
 const DEADLINE = new Date("2027-01-04T23:59:59+05:30"); // real, fixed launch-offer deadline (IST); after it the page shows ₹999. Never set it to reset.
 const pad = n => String(n).padStart(2, "0");
@@ -341,7 +340,6 @@ function renderPrice() {
   }
 }
 function renderPay() {
-  $("dlv").textContent = DELIVERY;
   if (!UPI_ID) { $("upiid").textContent = "(add your UPI ID)"; $("upimsg").textContent = "UPI ID not set yet."; return; }
   $("upiid").textContent = UPI_ID; $("upibtn").href = upiLink();
   if (window.QRCode) new QRCode($("qr"), { text: upiLink(), width: 160, height: 160, correctLevel: QRCode.CorrectLevel.M });
@@ -349,18 +347,11 @@ function renderPay() {
 }
 $("cpyupi").addEventListener("click", async () => { try { await navigator.clipboard.writeText(UPI_ID); $("cpyupi").textContent = "Copied"; } catch (e) {} });
 $("upibtn").addEventListener("click", () => { try { fbq('track','InitiateCheckout',{value:price(),currency:'INR',content_name:'21-Day Data Analyst Challenge'}) } catch(e) {} });
-const PROOF_EMAIL = "sukanyasaha.official@gmail.com";
 $("wabtn").addEventListener("click", e => {
   try { fbq('track','Lead',{value:price(),currency:'INR',content_name:'21-Day Data Analyst Challenge'}) } catch(err) {}
 });
-const proofText = `Hi Sukanya! I've paid ₹${price()} for the 21-Day Data Analyst Challenge.\nName: \nEmail: \nUPI transaction ID: \n(screenshot attached)`;
-if (WHATSAPP) { $("wabtn").href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(proofText)}`; }
-else {
-  $("wabtn").href = `mailto:${PROOF_EMAIL}?subject=${encodeURIComponent("Payment proof: 21-Day Data Analyst Challenge")}&body=${encodeURIComponent(proofText)}`;
-  $("wabtn").textContent = "I've paid: email my payment proof"; $("wabtn").removeAttribute("target");
-  $("wabtn").insertAdjacentHTML("afterend", `<p class="small" style="text-align:center;margin-top:6px">Or email it to <b>${PROOF_EMAIL}</b></p>`);
-  document.querySelector(".pstep:last-child b").textContent = "Send your payment proof by email";
-}
+const proofText = `Hi Sukanya! I've paid ₹${price()} for the 21-Day Data Analyst Challenge. Here's my payment screenshot:`;
+$("wabtn").href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(proofText)}`;
 renderPrice(); renderPay();
 }
 </script>
