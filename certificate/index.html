@@ -73,7 +73,6 @@ input:focus-visible,button:focus-visible{outline:3px solid var(--lav);outline-of
   <p class="hint">Your name appears exactly as you type it, so use the name on your resume and LinkedIn.</p>
   <label for="nm">Full name</label><input type="text" id="nm" maxlength="40" autocomplete="name" placeholder="e.g. Priya Sharma">
   <label for="gh">Your QuickMart project link (GitHub)</label><input type="url" id="gh" placeholder="https://github.com/your-name/quickmart-sales-analysis">
-  <label for="bt">Batch</label><input type="text" id="bt" maxlength="20" value="Batch 1">
   <div class="err" id="e1"></div>
   <button class="btn" id="go1">Continue to final test</button>
  </div>
@@ -156,13 +155,13 @@ function tab(which){const c=which==="verify";$("claim").hidden=c;$("verify").hid
 $("t-claim").onclick=()=>tab("claim");$("t-verify").onclick=()=>tab("verify");
 if(location.hash==="#verify") tab("verify");
 
-try{const s=JSON.parse(localStorage.getItem("da21-cert")||"null");if(s){$("nm").value=s.name||"";$("gh").value=s.gh||"";$("bt").value=s.batch||"Batch 1"}}catch(e){}
+try{const s=JSON.parse(localStorage.getItem("da21-cert")||"null");if(s){$("nm").value=s.name||"";$("gh").value=s.gh||""}}catch(e){}
 
 for(const q of Q){const ord=q[2].map((_,j)=>j);for(let k=ord.length-1;k>0;k--){const r=Math.floor(Math.random()*(k+1));[ord[k],ord[r]]=[ord[r],ord[k]]}q[2]=ord.map(j=>q[2][j]);q[3]=ord.indexOf(q[3])}
 $("quiz").innerHTML = Q.map(([t,q,opts],i)=>`<div class="q"><p><span class="tag ${TAG[t][1]}">${TAG[t][0]}</span>${i+1}. ${esc(q)}</p>${opts.map((o,j)=>`<label class="opt" id="o${i}_${j}"><input type="radio" name="q${i}" value="${j}"><span>${esc(o)}</span></label>`).join("")}</div>`).join("");
 
 $("go1").onclick=()=>{
- const name=$("nm").value.trim().replace(/\s+/g," "), gh=$("gh").value.trim(), batch=$("bt").value.trim()||"Batch 1";
+ const name=$("nm").value.trim().replace(/\s+/g," "), gh=$("gh").value.trim(), batch="Self-paced edition";
  if(name.length<3||!/^[\p{L} .'-]+$/u.test(name)){$("e1").textContent="Please enter your full name (letters only).";return}
  if(!/^https:\/\/(www\.)?github\.com\/[^\/\s]+\/[^\/\s]+/i.test(gh)){$("e1").textContent="Add the link to your project repository, e.g. https://github.com/your-name/quickmart-sales-analysis";return}
  $("e1").textContent="";person={name,gh,batch};
@@ -203,7 +202,7 @@ async function draw(){
  x.fillStyle="#2f2d44";x.font="600 34px Poppins";x.fillText(dateStr,520,1130);x.fillText(person.batch,W/2,1130);
  x.font="italic 600 46px Poppins";x.fillStyle="#6f5bc4";x.fillText("Sukanya Saha",W-520,1122);
  x.strokeStyle="#2f2d44";x.lineWidth=2;[[520],[W/2],[W-520]].forEach(([cx])=>{x.beginPath();x.moveTo(cx-190,1150);x.lineTo(cx+190,1150);x.stroke()});
- x.fillStyle="#6d6a85";x.font="400 28px Inter";x.fillText("Date",520,1195);x.fillText("Batch",W/2,1195);x.fillText("Challenge Host",W-520,1195);
+ x.fillStyle="#6d6a85";x.font="400 28px Inter";x.fillText("Date",520,1195);x.fillText("Edition",W/2,1195);x.fillText("Challenge Host",W-520,1195);
  x.fillStyle="#2f2d44";x.font="600 23px Poppins";x.fillText("IIT Madras alumna · PhD Scholar, CSIR-IICT",W-520,1232);
  x.fillStyle="#6f5bc4";x.font="500 23px Poppins";x.fillText("Freelance Data Analyst",W-520,1264);
  x.font="500 26px Inter";x.fillStyle="#6d6a85";x.fillText(`Certificate ID: ${certId}   ·   Verify at sukanyasaha.com/certificate#verify`,W/2,1318);
