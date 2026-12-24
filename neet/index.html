@@ -54,6 +54,7 @@ sub,sup{font-size:.68em;line-height:0}
 .plan td.p b{color:#1d5a96}.plan td.c b{color:#a8431f}.plan td.b b{color:#2a7048}.sheet s{display:block;width:1.3em;height:1.3em;border:2px solid #9aa5bf;border-radius:.3em}.sub{font:400 .92em/1.35 Mukta,sans-serif;margin-bottom:.6em!important}
 .pr{background:#fff;border:1px solid #d9d3ee;border-radius:.6em;padding:.7em .9em;margin-bottom:.6em;font:400 .95em/1.4 Mukta,sans-serif}.sheet.ai{background:#f7f4ff}
 </style>
+<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','29547932978201908');fbq('track','PageView');</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -199,7 +200,7 @@ header .buy{min-height:44px;font-size:16px;padding:6px 18px}
 <article class="add" id="pc"><img src="pc-cover.webp" width="760" height="1075" loading="lazy" alt="NEET 2027 Physics Chemistry revision book cover for Biology students">
 <div><h3>Physics + Chemistry Made Easy</h3><p>49 chapters. 356 formulas and facts, each with its question pattern. 245 practice questions with answers.</p>
 <ul class="fix" lang="hi"><li><b>Concept समझ नहीं आता?</b><span>Biology और daily life से easy idea</span></li><li><b>Formula भूल जाते हो?</b><span>हर chapter के main formulas एक page पर</span></li><li><b>Formula याद है, पर question नहीं बनता?</b><span>हर formula के साथ question pattern</span></li><li><b>पहले कौन सा topic पढ़ें?</b><span>Step 1, 2, 3 order और ★ topics</span></li></ul>
-<div class="go"><div class="cost">₹199<small>PDF, lifetime access</small></div><a class="buy" data-link="PC_LINK">Get Physics + Chemistry</a></div></div>
+<div class="go"><div class="cost"><span data-price>₹199</span><small data-offer>till 31 December, then ₹599</small></div><a class="buy" data-link="PC_LINK">Get Physics + Chemistry</a></div></div>
 <div class="shots" tabindex="0" aria-label="Pages from the Physics and Chemistry book"><figure><img src="pc-physics.webp" width="760" height="1075" loading="lazy" alt="NEET Physics formulas with question patterns, Current Electricity page"><figcaption>Physics page</figcaption></figure><figure><img src="pc-chemistry.webp" width="760" height="1075" loading="lazy" alt="NEET Chemistry revision notes with question patterns, Amines page"><figcaption>Chemistry page</figcaption></figure><figure><img src="pc-order.webp" width="760" height="1075" loading="lazy" alt="NEET Physics chapters in study order, Step 1, 2 and 3"><figcaption>What to study first</figcaption></figure><figure><img src="pc-check.webp" width="760" height="1075" loading="lazy" alt="Five practice questions for Current Electricity"><figcaption>5-question check</figcaption></figure></div><aside class="plus" id="bio"><img src="bio-cover.webp" width="760" height="1075" loading="lazy" alt="NEET 2027 Biology quick revision book cover"><div><em>Add-on</em><h3>Add Biology Made Easy</h3><p lang="hi">Biology strong है? तो marks मत छोड़ो. 32 chapters के key facts, question patterns और 160 practice questions.</p><div class="go"><div class="cost">₹99<small>Add it at checkout</small></div><details><summary>See a page</summary><img src="bio-page.webp" width="760" height="1075" loading="lazy" alt="NEET Biology revision page, Molecular Basis of Inheritance"></details></div></div></aside>
 </article>
 </section>
@@ -240,6 +241,7 @@ if(BUY_LINK)$('pay').href=BUY_LINK;else $('pay').addEventListener('click',e=>{e.
 new IntersectionObserver(e=>document.querySelector('.bar').style.visibility=e[0].isIntersecting?'hidden':'').observe($('more'));
 const links={PC_LINK};all('[data-link]').forEach(a=>{const u=links[a.dataset.link];if(u)a.href=u;else{a.textContent='Opening soon';a.setAttribute('aria-disabled','true')}});
 const weeks=Math.floor((new Date('2027-05-02T00:00:00+05:30')-Date.now())/6048e5);if(weeks>1)$('wk').textContent=`NEET में लगभग ${weeks} हफ्ते बाकी (expected 2 May 2027).`;
+const price=left>0?199:599;[['pay','The Last 120 Days'],['PC','Physics + Chemistry Made Easy']].forEach(([k,n])=>{const a=k==='PC'?document.querySelector('[data-link=PC_LINK]'):$(k);a.addEventListener('click',()=>{if(window.fbq)fbq('track','InitiateCheckout',{content_name:n,value:price,currency:'INR'})})});
 if(EMAIL){$('mail').hidden=false;$('mail').textContent='Help: '+EMAIL}
 if(LOGO){const m=new Image();m.src=LOGO;m.alt='';$('logo').querySelector('img').replaceWith(m)}
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
